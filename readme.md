@@ -20,5 +20,7 @@ QR Code Scanner follows the shared ThinApps Guidelines by default; the app-speci
 | [Accessibility](docs/accessibility.md) | Explains the accessibility baseline, intentionally deferred behavior, testing policy, and possible future improvements. |
 | [Permissions](docs/permissions.md) | Explains Camera permission, Android Photo Picker access, and how permission or camera errors appear in the app. |
 | [Torch](docs/torch.md) | Explains why scanner torch control stays inside CameraX instead of using standalone CameraManager torch control. |
+| [Performance](docs/performance.md) | Documents camera and image processing, history overhead, lifecycle review priorities, Android vitals monitoring, and release DEX optimization checks. |
+| [Google Play](docs/google-play.md) | Records the canonical store listing, relevant Google Play policies, SDK disclosures, developer account obligations, and upcoming release requirements. |
 | [Changelog](changelog.md) | Lists the complete version history and released changes. |
 | [ThinApps Guidelines](https://github.com/thinapps/android-guidelines) | Provides the shared product, Android, repository, workflow, privacy, Google Play, and release defaults used across ThinApps projects. |
