@@ -1,6 +1,6 @@
 # Google Play Listing
 
-This file records only the canonical Google Play app name, category, short description, and full description for QR Code Scanner.
+This document records the canonical QR Code Scanner listing and tracks Google Play requirements and release checks separately below.
 
 ## App name
 
@@ -51,3 +51,26 @@ A private scan history stores up to 50 unique results with timestamps, making pr
 - Local web address validation
 - Offline scanning without requiring an account
 - Open source on GitHub
+
+## Policy and compliance
+
+Reviewed December 16, 2026 against repository version 1.0.1 (52), targeting API 36. Confirm the production version and outstanding tasks in Play Console. The listing above ends with Key Features.
+
+- **Camera and media.** The source manifest requests Camera for live scanning and requires rear camera hardware. Image scanning uses the system picker for one image without broad library access. Check the merged release manifest for dependency permissions and confirm picker access after camera denial. See [Permissions](permissions.md).
+- **Data safety.** Recognition runs on the device using bundled ML Kit Barcode Scanning 17.3.0. The in-app privacy policy distinguishes scan content and local history from SDK diagnostics and usage analytics. Compare the merged release, [ML Kit disclosures](https://developers.google.com/ml-kit/android-data-disclosure), hosted policy, and [Data safety answers](https://support.google.com/googleplay/android-developer/answer/10787469). Include applicable SDK data even when scanning works offline. The scanner uses manual zoom. Reassess SDK disclosures if enabling auto zoom or changing dependencies.
+- **Scope.** The current features do not require broad media access, all-files access, a foreground service, or app accounts. Sign-in restoration and account deletion are outside the current scope. Review the [policy calendar](https://support.google.com/googleplay/android-developer/table/12921780) when features or permissions change.
+
+## Developer account requirements
+
+Confirm [developer verification](https://developer.android.com/developer-verification/guides/google-play-console) and registration of `top.thinapps.qrcodescanner` under the correct signing identity. Existing developer accounts must complete the separate [trader status declaration](https://support.google.com/googleplay/android-developer/answer/17594752) by February 1, 2027. Verify both in Play Console.
+
+## Upcoming requirements
+
+| Effective date | Release check |
+| --- | --- |
+| February 1, 2027 | Updates targeting API 35 or later require [16 KB page support](https://developer.android.com/guide/practices/page-sizes) on 64-bit devices. Check the actual AAB and packaged native libraries, including those supplied by SDKs. Exercise live and selected-image recognition on a 16 KB device or emulator. |
+| February 15, 2027 | Review Android vitals memory and bitmap thresholds and the conditional DEX requirements in [Performance](performance.md). Confirm measured values before deciding on release build changes. |
+| April 2027 | Meet [Tier 3 foldable quality and screenshot requirements](https://developer.android.com/blog/posts/google-play-adaptive-quality-standards). In addition to the two phone screenshots, prepare unfolded 1:1 and 4:3 screenshots and a folded 10:16 portrait screenshot for submissions, including listing updates. |
+| August 2027 | New apps and updates must [target Android 17 (API 37)](https://developer.android.com/blog/posts/google-play-adaptive-quality-standards). Review toolchain support and behavior changes before raising the target. The minimum SDK is a separate decision. |
+
+For foldable checks, resize and rotate the live preview, fold and unfold with a result visible, and return from the picker and History. Check preview proportions, guide placement, torch access, readable results, scrolling, permission states, and action buttons in narrow windows. Record actual device or emulator results before claiming compliance.
