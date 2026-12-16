@@ -12,76 +12,42 @@ Tools
 
 ## Short description
 
-Fast, private QR and barcode scanner with local history and image scanning.
+QR code and barcode reader with camera and image scanning, plus local history
 
 ## Full description
 
-Looking for a fast QR scanner and reliable barcode reader in one lightweight utility? QR Code Scanner uses your phone’s camera to detect QR codes and barcodes without requiring an account or internet connection. Point your camera at a code for live scanning, or select an existing image from your photo library to scan a code saved in a screenshot or download.
+Scan QR codes and barcodes directly with your Android phone's camera, or read codes from screenshots, downloaded images, and other pictures stored on your device. Support for common retail, inventory, ticketing, and two-dimensional barcode formats makes it a convenient utility for everyday scanning tasks.
 
-Built for everyday scanning, QR Code Scanner processes camera frames and selected images locally on your device. Results can be copied, opened, or shared only when you choose. The app does not include advertising, account registration, cloud storage, remote decoding, product lookup, or unnecessary online services.
+Live camera scanning includes tap-to-focus, pinch-to-zoom, and flashlight controls to help you read small, distant, or poorly illuminated codes. Scanned content can be reviewed before you choose to copy or share it, while supported web addresses can be opened following local link validation.
 
-Live scanning includes tap-to-focus, pinch-to-zoom, and torch control for codes that are small, distant, or in darker environments. Repeated detection filtering helps reduce unstable or accidental results while still responding quickly when a readable code is found.
+A private scan history stores up to 50 unique results with timestamps, making previously scanned codes easy to revisit without accumulating duplicate entries. All code recognition takes place directly on your device, allowing both camera and image scanning to work offline without requiring an account or Internet connection.
 
-QR Code Scanner also includes private local history for up to 50 unique results. Repeat scans move back to the top instead of creating duplicates. Each saved result includes the scanned value and timestamp, and all history can be cleared at any time.
+**QR Code & Barcode Scanning**
 
-QR Code and Barcode Scanning
+- **Live Camera Scanner:** Read supported QR codes and barcodes using your phone's rear camera, with detection filtering to help reduce unstable or repeated results.
 
-* Live Camera Scanner: Point your camera at a supported QR code or barcode to detect and display its contents.
-* Scan from Image: Select one image through Android’s Photo Picker and scan it locally without broad photo-library access.
-* Tap to Focus: Tap the camera preview to focus on a specific code.
-* Pinch to Zoom: Zoom in when scanning small, distant, or tightly printed codes.
-* Torch Control: Add light when scanning in darker environments.
-* Stable Detection: Filtering helps prevent duplicate or unstable results.
+- **Scan from Images:** Read codes from photos, screenshots, and downloaded images using Android's Photo Picker without granting broad access to your photo library.
 
-Supported Code Formats
+- **Camera Controls:** Tap to focus, pinch to zoom, or activate the built-in flashlight when scanning small codes or working in darker environments.
 
-* QR Code
-* EAN-13 and EAN-8
-* UPC-A and UPC-E
-* Code 39, Code 93, and Code 128
-* Codabar
-* ITF
-* PDF417
-* Aztec
-* Data Matrix
+- **Supported Barcode Formats:** Scan QR Code, EAN-13, EAN-8, UPC-A, UPC-E, Code 39, Code 93, Code 128, Codabar, ITF, PDF417, Aztec, and Data Matrix codes.
 
-Scan Result Actions
+- **Scan Result Actions:** Review, copy, or share scanned content, open supported HTTP and HTTPS web addresses, or clear the current result without deleting saved history.
 
-* Copy: Place a scanned result on the Android clipboard.
-* Open: Open supported HTTP or HTTPS web addresses in a compatible app.
-* Share: Send a result through Android’s standard share sheet.
-* Clear Result: Hide the current result without deleting saved history.
+- **Web Link Validation:** Local checks help identify unsupported or malformed web addresses before enabling the Open action. These checks do not verify the trustworthiness of websites.
 
-For link handling, QR Code Scanner validates scanned web addresses before enabling Open. Unsupported schemes, malformed addresses, embedded user information, control characters, and backslashes are blocked.
+- **Local Scan History:** Revisit up to 50 unique scanned results with timestamps. Repeat scans move to the top of the history, and all saved results can be cleared at any time.
 
-Local Scan History
+**Key Features**
 
-* Saves up to 50 unique accepted results
-* Stores the scanned value and timestamp
-* Moves repeat scans back to the top
-* Keeps history in private local app storage
-* Allows all saved history to be cleared at any time
-* Disables Android cloud backup for app data
-
-Privacy-Focused Design
-
-QR Code Scanner performs QR code and barcode recognition on your device using the bundled ML Kit model. Camera frames and selected images are not uploaded by the app, and selected images are not copied into app storage.
-
-The app has no user accounts, advertising, ThinApps-operated analytics or tracking, cloud history, subscriptions, or login requirements. Core scanning works without an internet connection. External apps or websites receive a result only when you choose Copy, Open, or Share.
-
-Key Features
-
-* Fast QR code and barcode scanning using the rear camera
-* Local scanning from one selected image
-* Support for common barcode formats
-* Tap-to-focus and pinch-to-zoom camera controls
-* Built-in torch control for darker environments
-* Private history for up to 50 unique results
-* Copy, Open, Share, and Clear actions
-* Link validation before opening web addresses
-* No ads, login, or account registration
-* No internet connection required for scanning
-* Lightweight interface without unnecessary clutter
-* Open-source code available for inspection on GitHub
-
-QR Code Scanner is a focused, private, and dependable QR code and barcode utility without unnecessary clutter or online services.
+- QR code scanner and multi-format barcode reader
+- Live camera scanning and scanning from selected images
+- Support for common linear and 2D barcode formats
+- Tap-to-focus and pinch-to-zoom camera controls
+- Built-in flashlight for low-light scanning
+- Detection filtering for more stable scan results
+- Private, on-device history for up to 50 unique results
+- Copy, Open, Share, and Clear result actions
+- Local web address validation
+- Offline scanning without requiring an account
+- Open source on GitHub
