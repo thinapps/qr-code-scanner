@@ -8,6 +8,8 @@ The live camera keeps its preview and image analyzer active after a QR code or b
 
 If CameraX provider initialization finishes after Android has already destroyed the scanner activity, the delayed callback is ignored before camera objects are created or bound.
 
+Live frame conversion and ML Kit task startup share one error handler. If either throws an exception, the analyzer clears the busy flag, closes the camera frame, and checks for a pending image selection on the UI thread while the activity is available. Once a task starts, its completion listener handles cleanup so the frame remains available throughout analysis.
+
 To avoid duplicate camera-result noise, live detections pass through a small result gate before the UI is updated.
 
 When ML Kit returns one or more results, the app accepts the first non-blank raw value. It does not trim or otherwise rewrite that accepted value before showing, copying, sharing, or saving it.
