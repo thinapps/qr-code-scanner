@@ -36,11 +36,11 @@ The expected result is `PAGE_ALIGNMENT_16K`. A production candidate should also 
 
 ## R8 and ProGuard
 
-R8 and ProGuard rules are not currently needed because release minification and resource shrinking are disabled in `app/build.gradle`.
+Version 1.0.2 keeps Android Gradle Plugin (AGP) 8.10.1 and leaves minification and resource shrinking disabled to isolate the camera cleanup change. See the [production DEX measurements](performance.md#production-baseline-and-follow-up).
 
-The app is small, has no reflection-heavy third-party SDKs beyond the current scanner framework, and does not need custom keep rules right now. Keeping an empty `proguard-rules.pro` file only adds confusion, so the file is intentionally absent.
+The proposed next step is to validate a compatible patched AGP 8.x release and its Gradle requirements in an internal build. Check [Google's R8 reporting guidance](https://developer.android.com/google/play/vitals/code-optimization) when selecting versions. Missing percentages do not indicate zero coverage.
 
-If release minification is enabled later, add a new `app/proguard-rules.pro` file only when there are real keep rules to maintain.
+Evaluate R8 code shrinking, optimization, and obfuscation in a separate signed internal build. Check the uploaded bundle's DEX size and available percentages, retain its mapping file, and exercise camera and picker scanning, history, and result actions. Add `app/proguard-rules.pro` only if specific keep rules are necessary.
 
 ## Potential focused tests
 
