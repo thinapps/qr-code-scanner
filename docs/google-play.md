@@ -54,7 +54,9 @@ A private scan history stores up to 50 unique results with timestamps, making pr
 
 ## Policy and compliance
 
-Reviewed December 16, 2026 against repository version 1.0.1 (52), targeting API 36. Confirm the production version and outstanding tasks in Play Console. The listing above ends with Key Features.
+Play Console review on December 17, 2026 covered production 1.0.1 (52), targeting API 36. The store listing above ends with Key Features.
+
+Play Console reported support for 16 KB pages on this bundle. Device testing and verification of subsequent bundles remain separate checks. The 14.2 MB uncompressed DEX size and 1% reported obfuscation warrant follow-up before the February 2027 optimization deadline. See the [production baseline](performance.md#production-baseline-and-follow-up) for the remaining metrics. No measurements for 1.0.2 (53) are implied.
 
 - **Camera and media.** The source manifest requests Camera for live scanning and requires rear camera hardware. Image scanning uses the system picker for one image without broad library access. Check the merged release manifest for dependency permissions and confirm picker access after camera denial. See [Permissions](permissions.md).
 - **Data safety.** Recognition runs on the device using bundled ML Kit Barcode Scanning 17.3.0. The in-app privacy policy distinguishes scan content and local history from SDK diagnostics and usage analytics. Compare the merged release, [ML Kit disclosures](https://developers.google.com/ml-kit/android-data-disclosure), hosted policy, and [Data safety answers](https://support.google.com/googleplay/android-developer/answer/10787469). Include applicable SDK data even when scanning works offline. The scanner uses manual zoom. Reassess SDK disclosures if enabling auto zoom or changing dependencies.
