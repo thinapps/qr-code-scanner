@@ -1,5 +1,9 @@
 # Changelog
 
+### 1.0.2
+- extends live camera error handling to cover failures while preparing image frames for barcode recognition
+- releases affected camera frames and resets scanner availability when frame preparation fails, allowing subsequent scans and pending image selections to proceed
+
 ### 1.0.1
 - updates Material Components from `1.13.0` to `1.14.0` to address deprecated Android 15+ system-bar color API usage in Material dialog internals and keep edge-to-edge behavior current
 
