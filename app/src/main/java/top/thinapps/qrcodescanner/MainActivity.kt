@@ -608,8 +608,11 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        val image = InputImage.fromMediaImage(mediaImage, imageProxy.imageInfo.rotationDegrees)
         val scanTask = try {
+            val image = InputImage.fromMediaImage(
+                mediaImage,
+                imageProxy.imageInfo.rotationDegrees
+            )
             scanner.process(image)
         } catch (error: Exception) {
             scannerBusy.set(false)
