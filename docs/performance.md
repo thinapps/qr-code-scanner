@@ -12,7 +12,7 @@ Activity destruction clears the pending URI, removes torch observation, requests
 
 ## Review priorities
 
-- **Frame cleanup.** In `MainActivity.analyzeImage`, live frame conversion currently happens after acquiring the busy flag and before the guarded task startup. Include conversion in the same failure handling when revising this path. A synchronous conversion exception could otherwise bypass frame closure, flag release, and pending-image handoff. Preserve exactly one release per frame. This is a source review finding, with no production incident confirmed.
+- **Frame cleanup.** Live frame conversion and task startup now share the same cleanup path for synchronous exceptions. Check that later frames and queued image selections can proceed after a failed frame. See [Scanning](scanning.md).
 - **Scan history.** History is limited to 50 unique results. Recording an accepted value reads and rewrites the local JSON collection on the result path. Profile long values and a full history before changing storage or threading. Check that repeated scans, clearing, and previews preserve ordering.
 - **Responsiveness.** Compare cold start to first preview, time to first result, prolonged live scanning, picker cancellation, and switching between History and the camera. Monitor user-perceived crashes and ANRs by release and device. Use sample codes and avoid logging scanned content.
 
@@ -20,4 +20,10 @@ Activity destruction clears the pending URI, removes torch observation, requests
 
 From February 15, 2027, review phone and tablet memory usage (anonymous RSS plus swap) and bitmap usage against Google's [device and process-state thresholds](https://support.google.com/googleplay/android-developer/answer/18852573). Android vitals reports these metrics on Android 16 and later. Review daily P90 values over the rolling seven-day window across all versions with data. Pay particular attention to background and cached bitmap retention after camera and image scans. Missing samples do not establish compliance.
 
-In App bundle explorer, check the DEX code size for each release. Above 10 MB of DEX code, the app must reach at least 25% coverage for each applicable optimization, shrinking, and obfuscation metric from February 15, 2027. Download size is a separate measure. Release minification and resource shrinking are disabled. If the measured results warrant R8, review it separately and verify signed release behavior for both scan sources, history, and result actions before rollout.
+In App bundle explorer, check the DEX code size for each release. Above 10 MB of DEX code, the app must reach at least 25% coverage for each applicable optimization, shrinking, and obfuscation metric from February 15, 2027. Download size is a separate measure. Release minification and resource shrinking are disabled.
+
+## Production baseline and follow-up
+
+Play Console reported 14.2 MB of uncompressed DEX for production 1.0.1 (52) on December 17, 2026. The new-install download was 8.45 MB. Play rated code optimization Low and displayed 1% obfuscation. Optimization and shrinking were unreported. These figures describe the bundle and do not establish runtime memory use or a crash rate.
+
+The reported DEX size exceeds the threshold and the displayed obfuscation score is below 25%. Evaluate updated build tooling and R8 separately as described in [Build](build.md#r8-and-proguard). Compare the next optimized internal bundle against this baseline and verify both scan sources, history, and result actions before rollout.
